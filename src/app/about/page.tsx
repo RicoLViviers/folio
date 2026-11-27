@@ -73,7 +73,7 @@ export default function AboutPage() {
           </div>
           <div className="space-y-5 text-base leading-7 text-neutral-600">
             <p>
-              Folio started as a portfolio project exploring how an online
+              Folio is as a portfolio project exploring how an online
               bookstore can feel welcoming, useful, and easy to navigate. It
               brings together a growing catalog, clear book details, category
               browsing, and a basket that stays ready for later.
