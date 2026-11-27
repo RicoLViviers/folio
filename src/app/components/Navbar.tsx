@@ -1,6 +1,7 @@
 'use client'
 import React from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 
 
 let searchbarEnabled = false;
@@ -22,14 +23,14 @@ export default function Navbar() {
         <h1 className='cursor-pointer font-extrabold tracking-widest'>FOLIO</h1>
 
         <nav className='flex flex-row gap-8 text-sm'>
-            <a href="./" className='group relative py-1'>
+            <Link href="/" className='group relative py-1'>
               Home
               <span className='absolute bottom-0 left-0 w-0 bg-white h-[1px] transition-all duration-200 group-hover:w-full'></span>
-            </a>
-            <a href="/books" className='group relative py-1'>
+            </Link>
+            <Link href="/books" className='group relative py-1'>
               Books
               <span className='absolute bottom-0 left-0 w-0 bg-white h-[1px] transition-all duration-200 group-hover:w-full'></span>
-            </a>
+            </Link>
             <a href="#categories" className='group relative py-1'>
               Categories
               <span className='absolute bottom-0 left-0 w-0 bg-white h-[1px] transition-all duration-200 group-hover:w-full'></span>

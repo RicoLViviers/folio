@@ -3,9 +3,11 @@
 
 import { useRef } from "react";
 import Book from "./Book";
+import { books } from "../data/books";
 
 export default function BestSellers() {
   const carouselRef = useRef<HTMLDivElement>(null);
+  const bestSellers = books.filter((book) => book.bestseller);
 
   function scroll(direction: "left" | "right") {
     carouselRef.current?.scrollBy({
@@ -42,90 +44,18 @@ export default function BestSellers() {
           ref={carouselRef}
           className="flex min-w-0 flex-1 gap-5 overflow-x-auto scroll-smooth pb-4"
         >
-          <div className="w-52 shrink-0">
-            <Book
-              id="1"
-              title="AC Revelations"
-              author="James"
-              price={0}
-              image="https://thumb.wikimedia.org/wikipedia/en/thumb/d/d9/Assassins_Creed_Revelations_Cover.jpg/250px-Assassins_Creed_Revelations_Cover.jpg"
-            />
-          </div>
-
-          <div className="w-52 shrink-0">
-            <Book
-              id="2"
-              title="AC Revelations"
-              author="James"
-              price={0}
-              image="https://thumb.wikimedia.org/wikipedia/en/thumb/d/d9/Assassins_Creed_Revelations_Cover.jpg/250px-Assassins_Creed_Revelations_Cover.jpg"
-            />
-          </div>
-
-          <div className="w-52 shrink-0">
-            <Book
-              id="3"
-              title="AC Revelations"
-              author="James"
-              price={0}
-              image="https://thumb.wikimedia.org/wikipedia/en/thumb/d/d9/Assassins_Creed_Revelations_Cover.jpg/250px-Assassins_Creed_Revelations_Cover.jpg"
-            />
-          </div>
-
-          <div className="w-52 shrink-0">
-            <Book
-              id="4"
-              title="AC Revelations"
-              author="James"
-              price={0}
-              image="https://thumb.wikimedia.org/wikipedia/en/thumb/d/d9/Assassins_Creed_Revelations_Cover.jpg/250px-Assassins_Creed_Revelations_Cover.jpg"
-            />
-          </div>
-          <div className="w-52 shrink-0">
-            <Book
-              id="4"
-              title="AC Revelations"
-              author="James"
-              price={0}
-              image="https://thumb.wikimedia.org/wikipedia/en/thumb/d/d9/Assassins_Creed_Revelations_Cover.jpg/250px-Assassins_Creed_Revelations_Cover.jpg"
-            />
-          </div>
-          <div className="w-52 shrink-0">
-            <Book
-              id="4"
-              title="AC Revelations"
-              author="James"
-              price={0}
-              image="https://thumb.wikimedia.org/wikipedia/en/thumb/d/d9/Assassins_Creed_Revelations_Cover.jpg/250px-Assassins_Creed_Revelations_Cover.jpg"
-            />
-          </div>
-          <div className="w-52 shrink-0">
-            <Book
-              id="4"
-              title="AC Revelations"
-              author="James"
-              price={0}
-              image="https://thumb.wikimedia.org/wikipedia/en/thumb/d/d9/Assassins_Creed_Revelations_Cover.jpg/250px-Assassins_Creed_Revelations_Cover.jpg"
-            />
-          </div>
-          <div className="w-52 shrink-0">
-            <Book
-              id="4"
-              title="AC Revelations"
-              author="James"
-              price={0}
-              image="https://thumb.wikimedia.org/wikipedia/en/thumb/d/d9/Assassins_Creed_Revelations_Cover.jpg/250px-Assassins_Creed_Revelations_Cover.jpg"
-            />
-          </div>
-          <div className="w-52 shrink-0">
-            <Book
-              id="4"
-              title="AC Revelations"
-              author="James"
-              price={0}
-              image="https://thumb.wikimedia.org/wikipedia/en/thumb/d/d9/Assassins_Creed_Revelations_Cover.jpg/250px-Assassins_Creed_Revelations_Cover.jpg"
-            />
-          </div>
+          {bestSellers.map((book) => (
+            <div className="w-52 shrink-0" key={book.id}>
+              <Book
+                id={book.id}
+                title={book.title}
+                author={book.author}
+                price={book.price}
+                image={book.image}
+                rating={book.rating}
+              />
+            </div>
+          ))}
         </div>
 
         <button

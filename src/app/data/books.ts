@@ -1,0 +1,133 @@
+export type Book = {
+  id: string;
+  title: string;
+  author: string;
+  price: number;
+  image: string;
+  rating: number;
+  bestseller: boolean;
+  description: string;
+};
+
+export const books: Book[] = [
+  {
+    id: "the-midnight-library",
+    title: "The Midnight Library",
+    author: "Matt Haig",
+    price: 299,
+    image: "https://covers.openlibrary.org/b/isbn/9780525559474-L.jpg",
+    rating: 4.6,
+    bestseller: true,
+    description: "A novel about all the lives we could live, and the choices that make us who we are.",
+  },
+  {
+    id: "atomic-habits",
+    title: "Atomic Habits",
+    author: "James Clear",
+    price: 349,
+    image: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
+    rating: 4.8,
+    bestseller: true,
+    description: "A practical guide to building good habits and breaking bad ones through tiny changes.",
+  },
+  {
+    id: "project-hail-mary",
+    title: "Project Hail Mary",
+    author: "Andy Weir",
+    price: 379,
+    image: "https://covers.openlibrary.org/b/isbn/9780593135204-L.jpg",
+    rating: 4.7,
+    bestseller: true,
+    description: "A lone astronaut must solve an interstellar mystery to save humanity.",
+  },
+  {
+    id: "the-alchemist",
+    title: "The Alchemist",
+    author: "Paulo Coelho",
+    price: 249,
+    image: "https://covers.openlibrary.org/b/isbn/9780061122415-L.jpg",
+    rating: 4.5,
+    bestseller: true,
+    description: "An inspiring tale of a shepherd following his dreams across the desert.",
+  },
+  {
+    id: "where-the-crawdads-sing",
+    title: "Where the Crawdads Sing",
+    author: "Delia Owens",
+    price: 289,
+    image: "https://covers.openlibrary.org/b/isbn/9780735219106-L.jpg",
+    rating: 4.7,
+    bestseller: true,
+    description: "A haunting coming-of-age story set in the wild marshes of North Carolina.",
+  },
+  {
+    id: "the-psychology-of-money",
+    title: "The Psychology of Money",
+    author: "Morgan Housel",
+    price: 319,
+    image: "https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg",
+    rating: 4.6,
+    bestseller: true,
+    description: "Timeless lessons on wealth, greed, and happiness through the lens of behavior.",
+  },
+  {
+    id: "educated",
+    title: "Educated",
+    author: "Tara Westover",
+    price: 279,
+    image: "https://covers.openlibrary.org/b/isbn/9780399590504-L.jpg",
+    rating: 4.7,
+    bestseller: false,
+    description: "A memoir of self-invention about a young woman who leaves an isolated childhood.",
+  },
+  {
+    id: "sapiens",
+    title: "Sapiens",
+    author: "Yuval Noah Harari",
+    price: 399,
+    image: "https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg",
+    rating: 4.6,
+    bestseller: false,
+    description: "A sweeping exploration of the history of humankind.",
+  },
+  {
+    id: "the-housemaid",
+    title: "The Housemaid",
+    author: "Freida McFadden",
+    price: 269,
+    image: "https://covers.openlibrary.org/b/isbn/9781538742570-L.jpg",
+    rating: 4.5,
+    bestseller: false,
+    description: "A tense psychological thriller where a dream job hides dangerous secrets.",
+  },
+  {
+    id: "lessons-in-chemistry",
+    title: "Lessons in Chemistry",
+    author: "Bonnie Garmus",
+    price: 329,
+    image: "https://covers.openlibrary.org/b/isbn/9780385547345-L.jpg",
+    rating: 4.7,
+    bestseller: false,
+    description: "A brilliant scientist finds an unconventional way to challenge the status quo.",
+  },
+  {
+    id: "circe",
+    title: "Circe",
+    author: "Madeline Miller",
+    price: 309,
+    image: "https://covers.openlibrary.org/b/isbn/9780316556323-L.jpg",
+    rating: 4.6,
+    bestseller: false,
+    description: "A powerful reimagining of the story of the infamous goddess Circe.",
+  },
+  {
+    id: "tomorrow-and-tomorrow-and-tomorrow",
+    title: "Tomorrow, and Tomorrow, and Tomorrow",
+    author: "Gabriel Zevin",
+    price: 359,
+    image: "https://covers.openlibrary.org/b/isbn/9780593321201-L.jpg",
+    rating: 4.5,
+    bestseller: false,
+    description: "Two friends find their shared creative language through the world of video games.",
+  },
+];
