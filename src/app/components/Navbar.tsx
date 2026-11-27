@@ -35,10 +35,10 @@ export default function Navbar() {
               Books
               <span className='absolute bottom-0 left-0 w-0 bg-white h-[1px] transition-all duration-200 group-hover:w-full'></span>
             </Link>
-            <a href="#categories" className='group relative py-1'>
+            <Link href="/categories" className='group relative py-1'>
               Categories
               <span className='absolute bottom-0 left-0 w-0 bg-white h-[1px] transition-all duration-200 group-hover:w-full'></span>
-            </a>
+            </Link>
             <a href="#about" className='group relative py-1'>
               About
               <span className='absolute bottom-0 left-0 w-0 bg-white h-[1px] transition-all duration-200 group-hover:w-full'></span>

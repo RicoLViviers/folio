@@ -2,6 +2,7 @@ export type Book = {
   id: string;
   title: string;
   author: string;
+  category: string;
   price: number;
   image: string;
   rating: number;
@@ -14,6 +15,7 @@ export const books: Book[] = [
     id: "the-midnight-library",
     title: "The Midnight Library",
     author: "Matt Haig",
+    category: "Fiction",
     price: 299,
     image: "https://covers.openlibrary.org/b/isbn/9780525559474-L.jpg",
     rating: 4.6,
@@ -24,6 +26,7 @@ export const books: Book[] = [
     id: "atomic-habits",
     title: "Atomic Habits",
     author: "James Clear",
+    category: "Personal Growth",
     price: 349,
     image: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
     rating: 4.8,
@@ -34,6 +37,7 @@ export const books: Book[] = [
     id: "project-hail-mary",
     title: "Project Hail Mary",
     author: "Andy Weir",
+    category: "Science Fiction",
     price: 379,
     image: "https://covers.openlibrary.org/b/isbn/9780593135204-L.jpg",
     rating: 4.7,
@@ -44,6 +48,7 @@ export const books: Book[] = [
     id: "the-alchemist",
     title: "The Alchemist",
     author: "Paulo Coelho",
+    category: "Fiction",
     price: 249,
     image: "https://covers.openlibrary.org/b/isbn/9780061122415-L.jpg",
     rating: 4.5,
@@ -54,6 +59,7 @@ export const books: Book[] = [
     id: "where-the-crawdads-sing",
     title: "Where the Crawdads Sing",
     author: "Delia Owens",
+    category: "Fiction",
     price: 289,
     image: "https://covers.openlibrary.org/b/isbn/9780735219106-L.jpg",
     rating: 4.7,
@@ -64,6 +70,7 @@ export const books: Book[] = [
     id: "the-psychology-of-money",
     title: "The Psychology of Money",
     author: "Morgan Housel",
+    category: "Personal Growth",
     price: 319,
     image: "https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg",
     rating: 4.6,
@@ -74,6 +81,7 @@ export const books: Book[] = [
     id: "educated",
     title: "Educated",
     author: "Tara Westover",
+    category: "Memoir",
     price: 279,
     image: "https://covers.openlibrary.org/b/isbn/9780399590504-L.jpg",
     rating: 4.7,
@@ -84,6 +92,7 @@ export const books: Book[] = [
     id: "sapiens",
     title: "Sapiens",
     author: "Yuval Noah Harari",
+    category: "History",
     price: 399,
     image: "https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg",
     rating: 4.6,
@@ -94,6 +103,7 @@ export const books: Book[] = [
     id: "the-housemaid",
     title: "The Housemaid",
     author: "Freida McFadden",
+    category: "Mystery & Thriller",
     price: 269,
     image: "https://covers.openlibrary.org/b/isbn/9781538742570-L.jpg",
     rating: 4.5,
@@ -104,6 +114,7 @@ export const books: Book[] = [
     id: "lessons-in-chemistry",
     title: "Lessons in Chemistry",
     author: "Bonnie Garmus",
+    category: "Fiction",
     price: 329,
     image: "https://covers.openlibrary.org/b/isbn/9780385547345-L.jpg",
     rating: 4.7,
@@ -114,6 +125,7 @@ export const books: Book[] = [
     id: "circe",
     title: "Circe",
     author: "Madeline Miller",
+    category: "Fantasy & Mythology",
     price: 309,
     image: "https://covers.openlibrary.org/b/isbn/9780316556323-L.jpg",
     rating: 4.6,
@@ -124,6 +136,7 @@ export const books: Book[] = [
     id: "tomorrow-and-tomorrow-and-tomorrow",
     title: "Tomorrow, and Tomorrow, and Tomorrow",
     author: "Gabriel Zevin",
+    category: "Fiction",
     price: 359,
     image: "https://covers.openlibrary.org/b/isbn/9780593321201-L.jpg",
     rating: 4.5,
