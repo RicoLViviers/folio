@@ -1,63 +1,164 @@
-'use client'
-import React from 'react'
-import Image from 'next/image'
-import Link from 'next/link'
-import { useCart } from './CartProvider'
+"use client";
 
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import { useCart } from "./CartProvider";
 
-let searchbarEnabled = false;
-function showSearchbar() {
-  const searchbar = document.getElementById('searchbar');
+const links = [
+  { label: "Home", href: "/" },
+  { label: "Books", href: "/books" },
+  { label: "Categories", href: "/categories" },
+  { label: "About", href: "/#about" },
+];
 
-  if (searchbar && searchbarEnabled) {
-    searchbar.style.display = 'none';
-    searchbarEnabled = false;
-  } else if (searchbar && !searchbarEnabled) {
-    searchbar.style.display = 'flex';
-    searchbarEnabled = true;
-  }
-}
+const linkStyle =
+  "group relative py-2 text-sm font-medium text-neutral-300 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400";
 
 export default function Navbar() {
-  const { items } = useCart()
-  const cartCount = Object.values(items).reduce((total, quantity) => total + quantity, 0)
+  const { items } = useCart();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const cartCount = Object.values(items).reduce(
+    (total, quantity) => total + quantity,
+    0,
+  );
+
+  function closeMenu() {
+    setMenuOpen(false);
+  }
 
   return (
-    <header className='fixed top-0 w-full z-50 flex flex-row justify-between items-center bg-neutral-900 py-6 text-white px-20'>
-        <h1 className='cursor-pointer font-extrabold tracking-widest'>FOLIO</h1>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-neutral-950/95 text-white shadow-lg shadow-black/10 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <Link
+          href="/"
+          aria-label="Folio home"
+          onClick={closeMenu}
+          className="shrink-0 rounded-sm text-lg font-extrabold tracking-[0.24em] text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
+        >
+          FOLIO<span className="text-amber-400">.</span>
+        </Link>
 
-        <nav className='flex flex-row gap-8 text-sm'>
-            <Link href="/" className='group relative py-1'>
-              Home
-              <span className='absolute bottom-0 left-0 w-0 bg-white h-[1px] transition-all duration-200 group-hover:w-full'></span>
+        <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">
+          {links.map(({ label, href }) => (
+            <Link key={label} href={href} className={linkStyle}>
+              {label}
+              <span className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-amber-400 transition-transform duration-200 group-hover:scale-x-100" />
             </Link>
-            <Link href="/books" className='group relative py-1'>
-              Books
-              <span className='absolute bottom-0 left-0 w-0 bg-white h-[1px] transition-all duration-200 group-hover:w-full'></span>
-            </Link>
-            <Link href="/categories" className='group relative py-1'>
-              Categories
-              <span className='absolute bottom-0 left-0 w-0 bg-white h-[1px] transition-all duration-200 group-hover:w-full'></span>
-            </Link>
-            <a href="#about" className='group relative py-1'>
-              About
-              <span className='absolute bottom-0 left-0 w-0 bg-white h-[1px] transition-all duration-200 group-hover:w-full'></span>
-            </a>
+          ))}
         </nav>
 
-        <div className='relative flex flex-row gap-6'>
-          <input id='searchbar' type="text" className='absolute right-full mr-4 border-white bg-neutral-800 hidden'/>
-          <Image onClick={showSearchbar} className='cursor-pointer' src={"images/magnify.svg"} alt='Search Icon' width={25} height={25}/>
-          <Image className='cursor-pointer' src={"images/account.svg"} alt='Account Icon' width={25} height={25}/>
-          <Link href="/cart" aria-label={`Cart, ${cartCount} items`} className="relative">
-            <Image className='cursor-pointer' src={"/images/cart.svg"} alt='Cart Icon' width={25} height={25}/>
+        <div className="flex items-center gap-1 sm:gap-2">
+          <button
+            type="button"
+            aria-label={searchOpen ? "Close search" : "Open search"}
+            aria-expanded={searchOpen}
+            onClick={() => setSearchOpen((open) => !open)}
+            className="rounded-full p-2.5 text-neutral-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+          >
+            <Image
+              src="/images/magnify.svg"
+              alt=""
+              width={21}
+              height={21}
+              className="h-[21px] w-[21px]"
+            />
+          </button>
+
+          <span
+            aria-label="Account"
+            className="hidden rounded-full p-2.5 sm:inline-flex"
+          >
+            <Image
+              src="/images/account.svg"
+              alt=""
+              width={21}
+              height={21}
+              className="h-[21px] w-[21px]"
+            />
+          </span>
+
+          <Link
+            href="/cart"
+            aria-label={`Shopping cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
+            className="relative rounded-full p-2.5 text-neutral-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+          >
+            <Image
+              src="/images/cart.svg"
+              alt=""
+              width={21}
+              height={21}
+              className="h-[21px] w-[21px]"
+            />
             {cartCount > 0 && (
-              <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-400 px-1 text-xs font-bold text-gray-900">
+              <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-400 px-1 text-[10px] font-bold leading-none text-neutral-950">
                 {cartCount}
               </span>
             )}
           </Link>
+
+          <button
+            type="button"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+            className="rounded-full p-2.5 text-neutral-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 md:hidden"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              className="h-[21px] w-[21px]"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            >
+              {menuOpen ? (
+                <path d="m6 6 12 12M18 6 6 18" />
+              ) : (
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              )}
+            </svg>
+          </button>
         </div>
+      </div>
+
+      {searchOpen && (
+        <div className="border-t border-white/10 bg-neutral-900 px-4 py-3 sm:px-6">
+          <div role="search" className="mx-auto max-w-7xl">
+            <label htmlFor="site-search" className="sr-only">
+              Search books
+            </label>
+            <input
+              id="site-search"
+              type="search"
+              placeholder="Search books..."
+              className="w-full rounded-lg border border-white/15 bg-neutral-800 px-4 py-3 text-sm text-white outline-none placeholder:text-neutral-400 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/30"
+            />
+          </div>
+        </div>
+      )}
+
+      {menuOpen && (
+        <nav
+          id="mobile-navigation"
+          aria-label="Mobile navigation"
+          className="border-t border-white/10 bg-neutral-900 px-4 py-2 md:hidden"
+        >
+          {links.map(({ label, href }) => (
+            <Link
+              key={label}
+              href={href}
+              onClick={closeMenu}
+              className="block border-b border-white/5 py-3.5 text-sm font-medium text-neutral-200 transition-colors last:border-b-0 hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-amber-400"
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+      )}
     </header>
-  )
+  );
 }
