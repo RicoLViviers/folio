@@ -1,4 +1,8 @@
+"use client";
+
 /* eslint-disable @next/next/no-img-element */
+import { useCart } from "./CartProvider";
+
 type BookProps = {
   id: string;
   title: string;
@@ -16,6 +20,8 @@ export default function Book({
   image,
   rating,
 }: BookProps) {
+  const { addItem } = useCart();
+
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white p-4 transition-shadow duration-200 hover:shadow-lg">
       <a
@@ -64,6 +70,7 @@ export default function Book({
 
         <button
           type="button"
+          onClick={() => addItem(id)}
           className="mt-auto w-full rounded-full bg-amber-400 px-4 py-2.5 text-sm font-semibold text-gray-900 transition-colors hover:bg-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
         >
           Add to basket
