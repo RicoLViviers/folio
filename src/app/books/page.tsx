@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Book from "../components/Book";
 import { books } from "../data/books";
 
@@ -18,8 +19,9 @@ const categories = [...new Set(books.map((book) => book.category))].sort((a, b) 
   a.localeCompare(b),
 );
 
-export default function BooksPage() {
-  const [query, setQuery] = useState("");
+function BookCatalog({ initialQuery }: { initialQuery: string }) {
+  const router = useRouter();
+  const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState("all");
   const [bestSellersOnly, setBestSellersOnly] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>("featured");
@@ -69,6 +71,9 @@ export default function BooksPage() {
     setCategory("all");
     setBestSellersOnly(false);
     setSortBy("featured");
+    if (initialQuery) {
+      router.replace("/books", { scroll: false });
+    }
   }
 
   return (
@@ -244,5 +249,30 @@ export default function BooksPage() {
         )}
       </div>
     </main>
+  );
+}
+
+function SearchableCatalog() {
+  const searchParams = useSearchParams();
+  const initialQuery = searchParams.get("q") ?? "";
+
+  return <BookCatalog key={initialQuery} initialQuery={initialQuery} />;
+}
+
+function CatalogLoading() {
+  return (
+    <main className="min-h-screen bg-[#faf9f6] px-5 pb-20 pt-28 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-7xl text-sm text-neutral-500">
+        Loading the collection...
+      </div>
+    </main>
+  );
+}
+
+export default function BooksPage() {
+  return (
+    <Suspense fallback={<CatalogLoading />}>
+      <SearchableCatalog />
+    </Suspense>
   );
 }

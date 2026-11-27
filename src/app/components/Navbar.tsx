@@ -62,7 +62,7 @@ export default function Navbar() {
               alt=""
               width={21}
               height={21}
-              className="h-[21px] w-[21px]"
+              className="h-[21px] w-[21px] cursor-pointer"
             />
           </button>
 
@@ -75,7 +75,7 @@ export default function Navbar() {
               alt=""
               width={21}
               height={21}
-              className="h-[21px] w-[21px]"
+              className="h-[21px] w-[21px] cursor-pointer"
             />
           </span>
 
@@ -127,17 +127,38 @@ export default function Navbar() {
 
       {searchOpen && (
         <div className="border-t border-white/10 bg-neutral-900 px-4 py-3 sm:px-6">
-          <div role="search" className="mx-auto max-w-7xl">
+          <form
+            action="/books"
+            method="get"
+            role="search"
+            className="mx-auto max-w-7xl"
+          >
             <label htmlFor="site-search" className="sr-only">
               Search books
             </label>
-            <input
-              id="site-search"
-              type="search"
-              placeholder="Search books..."
-              className="w-full rounded-lg border border-white/15 bg-neutral-800 px-4 py-3 text-sm text-white outline-none placeholder:text-neutral-400 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/30"
-            />
-          </div>
+            <div className="relative">
+              <input
+                id="site-search"
+                name="q"
+                type="search"
+                placeholder="Search books by title, author, or keyword..."
+                className="w-full rounded-lg border border-white/15 bg-neutral-800 py-3 pl-4 pr-12 text-sm text-white outline-none placeholder:text-neutral-400 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/30"
+              />
+              <button
+                type="submit"
+                aria-label="Search books"
+                className="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-lg text-neutral-300 transition hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-amber-400"
+              >
+                <Image
+                  src="/images/magnify.svg"
+                  alt=""
+                  width={19}
+                  height={19}
+                  className="h-[19px] w-[19px] cursor-pointer"
+                />
+              </button>
+            </div>
+          </form>
         </div>
       )}
 
