@@ -1,7 +1,7 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import Book from "./Book";
 import { books } from "../data/books";
 
@@ -17,35 +17,43 @@ export default function BestSellers() {
   }
 
   return (
-    <section className="w-full px-6 py-10">
-      <div className="mb-6 flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-gray-900">
-          Best Sellers
-        </h2>
+    <section id="best-sellers" className="mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:px-12">
+      <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-amber-700">
+            Reader favorites
+          </p>
+          <h2 className="text-3xl font-semibold tracking-tight text-neutral-900 sm:text-4xl">
+            Best sellers
+          </h2>
+          <p className="mt-2 text-sm text-neutral-500">
+            The stories readers can’t stop recommending.
+          </p>
+        </div>
+        <Link
+          href="/books"
+          className="text-sm font-semibold text-neutral-800 underline decoration-amber-400 decoration-2 underline-offset-4 transition hover:text-amber-800"
+        >
+          View all books
+        </Link>
       </div>
 
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={() => scroll("left")}
           aria-label="Scroll books left"
-          className="shrink-0 rounded-full p-2 transition-colors hover:bg-gray-100"
+          className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white transition hover:border-neutral-400 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 sm:flex"
         >
-          <img
-            src="/images/arrow-left.svg"
-            alt=""
-            width={28}
-            height={28}
-            className="cursor-pointer"
-          />
+          <span aria-hidden="true" className="text-xl">←</span>
         </button>
 
         <div
           ref={carouselRef}
-          className="flex min-w-0 flex-1 gap-5 overflow-x-auto scroll-smooth pb-4"
+          className="flex min-w-0 flex-1 snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-5"
         >
           {bestSellers.map((book) => (
-            <div className="w-52 shrink-0" key={book.id}>
+            <div className="w-64 shrink-0 snap-start" key={book.id}>
               <Book
                 id={book.id}
                 title={book.title}
@@ -62,15 +70,9 @@ export default function BestSellers() {
           type="button"
           onClick={() => scroll("right")}
           aria-label="Scroll books right"
-          className="shrink-0 rounded-full p-2 transition-colors hover:bg-gray-100"
+          className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white transition hover:border-neutral-400 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 sm:flex"
         >
-          <img
-            src="/images/arrow-right.svg"
-            alt=""
-            width={28}
-            height={28}
-            className="cursor-pointer"
-          />
+          <span aria-hidden="true" className="text-xl">→</span>
         </button>
       </div>
     </section>
